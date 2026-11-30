@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Website</title>
+</head>
+<body>
+
+    <h2>Welcome</h2>
+
+    <input type="text" id="name" placeholder="Enter your name">
+
+    <button onclick="sendData()">Submit</button>
+
+    <h3 id="result"></h3>
+
+    <script>
+        function sendData() {
+            let name = document.getElementById("name").value;
+
+            fetch("http://localhost:3000/api")
+                .then(response => response.json())
+                .then(data => {
+                    document.getElementById("result").innerText =
+                        data.message + " " + name;
+                });
+        }
+    </script>
+
+</body>
+</html>
