@@ -3,7 +3,7 @@ agent any
 stages {
     stage('github clone'){
         steps{
-            git credentialsId: 'github_project', url: 'https://github.com/saranyaAWS/Multitierdevops.git'
+            git branch: 'main', credentialsId: 'github_project', url: 'https://github.com/saranyaAWS/Multitierdevops.git'
         }
     }
     stage('Build Frontend'){
