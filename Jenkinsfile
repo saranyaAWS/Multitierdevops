@@ -14,10 +14,7 @@ stages {
 
     stage('build Backend '){
         steps{
-            sh '
-           
-            docker build -t saranya751/backend:latesh ./Backend
-            '
+            sh 'docker build -t saranya751/backend:latesh ./Backend'
         }
     }
     stage('Docker push'){
