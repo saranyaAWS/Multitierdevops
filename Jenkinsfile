@@ -8,19 +8,16 @@ stages {
     }
     stage('Build Frontend'){
         steps{
-            sh '''
-            cd Frontend 
-            docker build -t saranya751/frontend:latesh
-            '''
+            sh 'docker build -t saranya751/frontend:latesh ./Frontend'
         }
     }
 
     stage('build Backend '){
         steps{
-            sh '''
-            cd Backend
-            docker build -t saranya751/backend:latesh 
-            '''
+            sh '
+           
+            docker build -t saranya751/backend:latesh ./Backend
+            '
         }
     }
     stage('Docker push'){
