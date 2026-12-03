@@ -19,7 +19,7 @@ stages {
     }
 stage('Dockerhub login'){
   steps{
-    withcredentials([
+    withCredentials([
        usernamePassword(
           credentialsId: 'docker_cred',
           usernameVariable: 'DOCKER_USER',
