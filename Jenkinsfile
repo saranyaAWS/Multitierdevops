@@ -17,14 +17,24 @@ stages {
             sh 'docker build -t saranya751/backend:latesh ./Backend'
         }
     }
-    stage('Docker push'){
-        steps{
+stage('Dockerhub login'){
+  steps{
+    withcredentials([
+       usernamePassword(
+          credentialsId: 'docker_cred',
+          usernameVariable: 'DOCKER_USER',
+          passwordVariable:  'DOCKER_PASSWORD'
+)
+]){
             sh '''
+            echo "$DOCKER_PASSWORD" | docker login \
+     -u "$DOCKER_USER" --password-stdin
             docker push saranya751/frontend:latesh
             docker push saranya751/backend:latesh
             '''
         }
     }
+}
     stage('deploy kubernetes'){
         steps{
             sh '''
