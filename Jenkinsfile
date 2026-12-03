@@ -38,6 +38,8 @@ stage('Dockerhub login'){
     stage('deploy kubernetes'){
         steps{
             sh '''
+            export KUBECONFIG=/var/lib/jenkins/.kube/config
+            export MINIKUBE_HOME=/var/lib/jenkins/.minikube
             kubectl apply -f k8s/
             '''
         }
